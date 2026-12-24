@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import org.hibernate.annotations.Fetch;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,8 +29,16 @@ public class Customer {
     @Email
     private final String email;
 
-    @OneToMany
+    @OneToMany(fetch = FetchType.EAGER)
     private final List<Vehicle> vehicleList;
+
+
+    protected Customer(){
+        this.fullName = "Default";
+        this.phone = "Default";
+        this.email = "Default";
+        this.vehicleList = new ArrayList<>();
+    }
 
     public Customer(String fullName, String phone, String email) {
         this.fullName = fullName;

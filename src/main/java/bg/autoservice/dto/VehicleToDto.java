@@ -2,7 +2,7 @@ package bg.autoservice.dto;
 
 import java.time.LocalDateTime;
 
-public record VehicleDto(
+public record VehicleToDto(
 
         String customerFullName,
         String registrationNumber,

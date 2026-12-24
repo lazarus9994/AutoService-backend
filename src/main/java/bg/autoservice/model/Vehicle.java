@@ -26,6 +26,15 @@ public class Vehicle {
 
     private final LocalDateTime manufactureYear;
 
+    protected Vehicle(){
+        this.customer = new Customer();
+        this.registrationNumber = "Default";
+        this.vin = "Default";
+        this.make = "Default";
+        this.model = "Default";
+        this.manufactureYear = LocalDateTime.now();
+    }
+
     public Vehicle(Customer customer, String registrationNumber, String vin, String make, String model, LocalDateTime manufactureYear) {
         this.customer = customer;
         this.registrationNumber = registrationNumber;
