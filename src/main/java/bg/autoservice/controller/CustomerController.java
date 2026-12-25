@@ -8,10 +8,7 @@ import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -32,8 +29,8 @@ public class CustomerController {
     }
 
     @GetMapping("api/customers/{fullName}")
-    public List<CustomerToDto> getCustomersByName(@RequestParam String fullName){
-        return customerService.findByFullName(fullName);
+    public ResponseEntity<CustomerToDto> getCustomersByName(@PathVariable String fullName){
+        return ResponseEntity.ofNullable(customerService.findByFullName(fullName));
     }
 
     @PostMapping("/api/addCustomer")

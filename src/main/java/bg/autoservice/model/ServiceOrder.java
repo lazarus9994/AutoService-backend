@@ -1,0 +1,99 @@
+package bg.autoservice.model;
+
+import bg.autoservice.enums.OrderStatus;
+import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
+@Entity
+public class ServiceOrder {
+
+    @Id
+    @GeneratedValue
+    private UUID uuid;
+
+    @ManyToOne
+    private final Vehicle vehicle;
+
+    private final String createdByUser;
+
+    private final LocalDateTime receivedAt;
+
+    private final int odometer;
+
+    private OrderStatus orderStatus;
+
+    private LocalDateTime completedAt;
+
+    @OneToMany
+    private List<ReportedIssue> reportedIssueList;
+
+    @OneToMany
+    private List<ConditionNote> conditionNoteList;
+
+
+    public ServiceOrder(Vehicle vehicle, String createdByUser, int odometer) {
+        this.vehicle = vehicle;
+        this.createdByUser = createdByUser;
+        this.receivedAt = LocalDateTime.now();
+        this.odometer = odometer;
+        this.orderStatus = OrderStatus.OPEN;
+        this.reportedIssueList = new ArrayList<>();
+        this.conditionNoteList = new ArrayList<>();
+    }
+
+    public UUID getUuid() {
+        return uuid;
+    }
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public String getCreatedByUser() {
+        return createdByUser;
+    }
+
+    public LocalDateTime getReceivedAt() {
+        return receivedAt;
+    }
+
+    public int getOdometer() {
+        return odometer;
+    }
+
+    public OrderStatus getOrderStatus() {
+        return orderStatus;
+    }
+
+    public void setOrderStatus(OrderStatus orderStatus){
+        this.orderStatus = orderStatus;
+    }
+
+    public LocalDateTime getCompletedAt() {
+        return completedAt;
+    }
+
+    public void setCompletedAt(LocalDateTime localDateTime){
+        this.completedAt = localDateTime;
+    }
+
+    public List<ReportedIssue> getReportedIssueList() {
+        return reportedIssueList;
+    }
+
+    public List<ConditionNote> getConditionNoteList() {
+        return conditionNoteList;
+    }
+
+    public void addReportedIssue(ReportedIssue reportedIssue){
+        reportedIssueList.add(reportedIssue);
+    }
+
+    public void addConditionNote(ConditionNote conditionNote){
+        conditionNoteList.add(conditionNote);
+    }
+}

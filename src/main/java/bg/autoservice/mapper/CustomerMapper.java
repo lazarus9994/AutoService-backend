@@ -7,9 +7,10 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
 
-@Mapper(componentModel = "spring")
+@Mapper(componentModel = "spring", uses = VehicleMapper.class)
 public interface CustomerMapper {
 
+    @Mapping(source = "uuid", target = "uuid")
     @Mapping(source = "fullName", target = "fullName")
     @Mapping(source = "phone", target = "phone")
     @Mapping(source = "email", target = "email")

@@ -1,6 +1,7 @@
 package bg.autoservice.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 
 import java.time.LocalDateTime;
 
@@ -15,7 +16,7 @@ public record DtoToVehicle(
         String make,
         @NotBlank
         String model,
-        @NotBlank
+        @NotNull
         LocalDateTime manufactureYear
 ) {
 }

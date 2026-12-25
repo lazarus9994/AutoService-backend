@@ -2,6 +2,7 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToVehicle;
 import bg.autoservice.dto.VehicleToDto;
+import bg.autoservice.mapper.VehicleMapper;
 import bg.autoservice.model.Customer;
 import bg.autoservice.model.Vehicle;
 import bg.autoservice.repository.CustomerRepository;
@@ -17,22 +18,22 @@ public class VehicleService {
 
     private final CustomerRepository customerRepository;
     private final VehicleRepository vehicleRepository;
+    private final VehicleMapper vehicleMapper;
 
-    public VehicleService(CustomerRepository customerRepository, VehicleRepository vehicleRepository) {
+    public VehicleService(CustomerRepository customerRepository, VehicleRepository vehicleRepository, VehicleMapper vehicleMapper) {
         this.customerRepository = customerRepository;
         this.vehicleRepository = vehicleRepository;
+        this.vehicleMapper = vehicleMapper;
     }
 
     @Transactional
     public void addVehicle(DtoToVehicle dtoToVehicle){
 
-        List<Optional<Customer>> customersOptional = customerRepository.findByFullName(dtoToVehicle.customerFullName());
+        Optional<Customer> customerOptional = customerRepository.findByFullName(dtoToVehicle.customerFullName());
 
-        if (customersOptional.size() > 1){
-            //TODO If there is more than one customer with the name provided propagate exception
-        }
-
-        Optional<Customer> customerOptional = customerRepository.findByFullName(dtoToVehicle.customerFullName()).stream().findFirst().get();
+//        if (customersOptional.size() > 1){
+//            //TODO If there is more than one customer with the name provided propagate exception
+//        }
 
         if (customerOptional.isPresent()){
             if (vehicleRepository.findVehicleByVin(dtoToVehicle.vin()).isEmpty()){
@@ -64,5 +65,9 @@ public class VehicleService {
 
         //TODO if vehicle is not present propagate exception to frontend
         return null;
+    }
+
+    public List<VehicleToDto> getAllVehicles() {
+        return vehicleRepository.findAll().stream().map(vehicleMapper::toDto).toList();
     }
 }

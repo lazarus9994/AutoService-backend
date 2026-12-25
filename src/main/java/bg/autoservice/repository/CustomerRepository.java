@@ -11,5 +11,5 @@ import java.util.UUID;
 @Repository
 public interface CustomerRepository extends JpaRepository<Customer, UUID> {
 
-    List<Optional<Customer>> findByFullName(String customerFullName);
+    Optional<Customer> findByFullName(String customerFullName);
 }

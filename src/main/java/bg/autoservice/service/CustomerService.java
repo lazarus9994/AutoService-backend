@@ -48,8 +48,14 @@ public class CustomerService {
         return customerRepository.findAll().stream().map(customerMapper::toDto).toList();
     }
 
-    public List<CustomerToDto> findByFullName(String fullName) {
-        List<Customer> customerList = customerRepository.findByFullName(fullName).isEmpty() ? List.of() : customerRepository.findByFullName(fullName).stream().map(customer -> customer.get()).toList();
-        return customerList.isEmpty() ? List.of() : customerList.stream().map(customerMapper::toDto).toList();
+    public CustomerToDto findByFullName(String fullName) {
+
+        Optional<Customer> customerOptional = customerRepository.findByFullName(fullName);
+
+        if (customerOptional.isPresent()){
+            return customerMapper.toDto(customerOptional.get());
+        }
+        //TODO Propagate exception to frontend
+        return null;
     }
 }
