@@ -28,12 +28,21 @@ public class ServiceOrder {
 
     private LocalDateTime completedAt;
 
-    @OneToMany
+    @OneToMany(mappedBy = "serviceOrder", cascade = CascadeType.PERSIST)
     private List<ReportedIssue> reportedIssueList;
 
-    @OneToMany
+    @OneToMany(mappedBy = "serviceOrder", cascade = CascadeType.PERSIST)
     private List<ConditionNote> conditionNoteList;
 
+    protected ServiceOrder() {
+        this.vehicle = new Vehicle();
+        this.createdByUser = "Default";
+        this.receivedAt = LocalDateTime.now();
+        this.odometer = 0;
+        this.orderStatus = OrderStatus.OPEN;
+        this.reportedIssueList = new ArrayList<>();
+        this.conditionNoteList = new ArrayList<>();
+    }
 
     public ServiceOrder(Vehicle vehicle, String createdByUser, int odometer) {
         this.vehicle = vehicle;

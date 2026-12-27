@@ -4,6 +4,8 @@ package bg.autoservice.model;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Entity
@@ -26,6 +28,9 @@ public class Vehicle {
 
     private final LocalDateTime manufactureYear;
 
+    @OneToMany(mappedBy = "vehicle")
+    private final List<ServiceOrder> serviceOrderList;
+
     protected Vehicle(){
         this.customer = new Customer();
         this.registrationNumber = "Default";
@@ -33,6 +38,7 @@ public class Vehicle {
         this.make = "Default";
         this.model = "Default";
         this.manufactureYear = LocalDateTime.now();
+        this.serviceOrderList = new ArrayList<>();
     }
 
     public Vehicle(Customer customer, String registrationNumber, String vin, String make, String model, LocalDateTime manufactureYear) {
@@ -42,6 +48,7 @@ public class Vehicle {
         this.make = make;
         this.model = model;
         this.manufactureYear = manufactureYear;
+        this.serviceOrderList = new ArrayList<>();
     }
 
     public UUID getUuid() {
@@ -70,5 +77,9 @@ public class Vehicle {
 
     public LocalDateTime getManufactureYear() {
         return manufactureYear;
+    }
+
+    public List<ServiceOrder> getServiceOrderList() {
+        return serviceOrderList;
     }
 }

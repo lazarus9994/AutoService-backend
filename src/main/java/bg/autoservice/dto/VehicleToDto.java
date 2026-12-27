@@ -1,6 +1,7 @@
 package bg.autoservice.dto;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public record VehicleToDto(
 
@@ -9,6 +10,7 @@ public record VehicleToDto(
         String vin,
         String make,
         String model,
-        LocalDateTime manufactureYear
+        LocalDateTime manufactureYear,
+        List<ServiceOrderToDto> serviceOrderToDto
 ) {
 }

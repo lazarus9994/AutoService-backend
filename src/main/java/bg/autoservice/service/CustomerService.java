@@ -3,9 +3,11 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.CustomerToDto;
 import bg.autoservice.dto.DtoToCustomer;
+import bg.autoservice.exception.CustomerNotFoundException;
 import bg.autoservice.mapper.CustomerMapper;
 import bg.autoservice.model.Customer;
 import bg.autoservice.repository.CustomerRepository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,8 +30,10 @@ public class CustomerService {
     public Customer findById(UUID uuid){
         Optional<Customer> customerOptional = customerRepository.findById(uuid);
 
-        //TODO If customer is not present propagate exception to frontend
-        return customerOptional.orElse(null);
+        if (customerOptional.isPresent()){
+            return customerOptional.get();
+        }else throw new CustomerNotFoundException(uuid);
+
     }
 
     public void addCustomer(DtoToCustomer dtoToCustomer){
@@ -48,14 +52,13 @@ public class CustomerService {
         return customerRepository.findAll().stream().map(customerMapper::toDto).toList();
     }
 
+    @Transactional(readOnly = true)
     public CustomerToDto findByFullName(String fullName) {
 
         Optional<Customer> customerOptional = customerRepository.findByFullName(fullName);
 
         if (customerOptional.isPresent()){
             return customerMapper.toDto(customerOptional.get());
-        }
-        //TODO Propagate exception to frontend
-        return null;
+        }else throw new CustomerNotFoundException(fullName);
     }
 }

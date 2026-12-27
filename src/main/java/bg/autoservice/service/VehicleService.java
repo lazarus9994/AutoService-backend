@@ -2,6 +2,9 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToVehicle;
 import bg.autoservice.dto.VehicleToDto;
+import bg.autoservice.exception.CustomerNotFoundException;
+import bg.autoservice.exception.VehicleAlreadyExistsException;
+import bg.autoservice.exception.VehicleNotFoundException;
 import bg.autoservice.mapper.VehicleMapper;
 import bg.autoservice.model.Customer;
 import bg.autoservice.model.Vehicle;
@@ -49,22 +52,17 @@ public class VehicleService {
                 vehicleRepository.save(vehicle);
                 customerOptional.get().addVehicle(vehicle);
                 customerRepository.save(customerOptional.get());
-            }
-            //TODO If vehicle vin already exist propagate exception to frontend
-        }
+            }else throw new VehicleAlreadyExistsException(dtoToVehicle.vin());
+        }else throw new CustomerNotFoundException(dtoToVehicle.customerFullName());
 
-        //TODO If customer does not exist propagate exception to frontend
 
     }
 
     public VehicleToDto getVehicleByVin(String vin) {
         Optional<Vehicle> vehicle = vehicleRepository.findVehicleByVin(vin);
         if (vehicle.isPresent()){
-            return new VehicleToDto(vehicle.get().getCustomer().getFullName(), vehicle.get().getRegistrationNumber(), vehicle.get().getVin(), vehicle.get().getMake(), vehicle.get().getModel(), vehicle.get().getManufactureYear());
-        }
-
-        //TODO if vehicle is not present propagate exception to frontend
-        return null;
+            return vehicleMapper.toDto(vehicle.get());
+        }else throw new VehicleNotFoundException(vin);
     }
 
     public List<VehicleToDto> getAllVehicles() {

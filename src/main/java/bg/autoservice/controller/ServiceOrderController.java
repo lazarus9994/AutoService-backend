@@ -1,0 +1,45 @@
+package bg.autoservice.controller;
+
+
+import bg.autoservice.dto.DtoToServiceOrder;
+import bg.autoservice.dto.ServiceOrderToDto;
+import bg.autoservice.service.ServiceOrderService;
+import jakarta.validation.Valid;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.*;
+
+import java.security.Principal;
+import java.util.List;
+
+@Controller
+public class ServiceOrderController {
+
+    private final ServiceOrderService serviceOrderService;
+
+    public ServiceOrderController(ServiceOrderService serviceOrderService) {
+        this.serviceOrderService = serviceOrderService;
+    }
+
+
+    @GetMapping("/api/serviceOrders")
+    public ResponseEntity<List<ServiceOrderToDto>> getAllServiceOrders(){
+        return ResponseEntity.ok(serviceOrderService.getAllServiceOrders());
+    }
+
+    @GetMapping("api/serviceOrder/{vin}/orders")
+    public ResponseEntity<List<ServiceOrderToDto>> getOrdersByVin(@PathVariable String vin){
+        return ResponseEntity.ok(serviceOrderService.getOrdersByVin(vin));
+    }
+
+    @PostMapping("api/serviceOrder/addOrder")
+    public ResponseEntity<Void> addOrder(@Valid @RequestBody DtoToServiceOrder dtoToServiceOrder){
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        String currentPrincipalName = authentication.getName();
+
+        serviceOrderService.addOrder(dtoToServiceOrder, currentPrincipalName);
+        return ResponseEntity.noContent().build();
+    }
+}
