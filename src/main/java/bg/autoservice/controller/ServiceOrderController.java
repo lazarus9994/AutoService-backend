@@ -2,6 +2,7 @@ package bg.autoservice.controller;
 
 
 import bg.autoservice.dto.DtoToServiceOrder;
+import bg.autoservice.dto.ServiceOrderDetailsDto;
 import bg.autoservice.dto.ServiceOrderToDto;
 import bg.autoservice.service.ServiceOrderService;
 import jakarta.validation.Valid;
@@ -23,15 +24,19 @@ public class ServiceOrderController {
         this.serviceOrderService = serviceOrderService;
     }
 
+    @GetMapping("api/serviceOrder/{vin}/orders")
+    public ResponseEntity<List<ServiceOrderToDto>> getOrdersByVin(@PathVariable String vin){
+        return ResponseEntity.ok(serviceOrderService.getOrdersByVin(vin));
+    }
+
+    @GetMapping("/api/serviceOrder/{uuid}")
+    public ResponseEntity<ServiceOrderDetailsDto> getOrderById(@PathVariable String uuid){
+        return ResponseEntity.ok(serviceOrderService.getOrderById(uuid));
+    }
 
     @GetMapping("/api/serviceOrders")
     public ResponseEntity<List<ServiceOrderToDto>> getAllServiceOrders(){
         return ResponseEntity.ok(serviceOrderService.getAllServiceOrders());
-    }
-
-    @GetMapping("api/serviceOrder/{vin}/orders")
-    public ResponseEntity<List<ServiceOrderToDto>> getOrdersByVin(@PathVariable String vin){
-        return ResponseEntity.ok(serviceOrderService.getOrdersByVin(vin));
     }
 
     @PostMapping("api/serviceOrder/addOrder")

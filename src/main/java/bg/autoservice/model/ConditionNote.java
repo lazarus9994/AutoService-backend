@@ -4,7 +4,6 @@ package bg.autoservice.model;
 import bg.autoservice.enums.ConditionNoteStage;
 import jakarta.persistence.*;
 
-import java.security.Provider;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -24,6 +23,9 @@ public class ConditionNote {
     @ElementCollection
     private final List<String> description = new ArrayList<>();
 
+    public ConditionNote(){
+        this.serviceOrder = new ServiceOrder();
+    }
 
     public ConditionNote(ServiceOrder serviceOrder, ConditionNoteStage conditionNoteStage) {
         this.serviceOrder = serviceOrder;

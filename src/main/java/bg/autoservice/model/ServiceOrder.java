@@ -34,6 +34,13 @@ public class ServiceOrder {
     @OneToMany(mappedBy = "serviceOrder", cascade = CascadeType.PERSIST)
     private List<ConditionNote> conditionNoteList;
 
+
+    @OneToMany(mappedBy = "serviceOrder", cascade = CascadeType.PERSIST)
+    private List<ServiceWork> serviceWorkList;
+
+    @OneToMany(mappedBy = "serviceOrder", cascade = CascadeType.PERSIST)
+    private List<UsedMaterials> usedMaterialsList;
+
     protected ServiceOrder() {
         this.vehicle = new Vehicle();
         this.createdByUser = "Default";
@@ -42,6 +49,8 @@ public class ServiceOrder {
         this.orderStatus = OrderStatus.OPEN;
         this.reportedIssueList = new ArrayList<>();
         this.conditionNoteList = new ArrayList<>();
+        this.serviceWorkList = new ArrayList<>();
+        this.usedMaterialsList = new ArrayList<>();
     }
 
     public ServiceOrder(Vehicle vehicle, String createdByUser, int odometer) {
@@ -52,6 +61,8 @@ public class ServiceOrder {
         this.orderStatus = OrderStatus.OPEN;
         this.reportedIssueList = new ArrayList<>();
         this.conditionNoteList = new ArrayList<>();
+        this.serviceWorkList = new ArrayList<>();
+        this.usedMaterialsList = new ArrayList<>();
     }
 
     public UUID getUuid() {
@@ -98,11 +109,27 @@ public class ServiceOrder {
         return conditionNoteList;
     }
 
+    public List<ServiceWork> getServiceWorkList() {
+        return serviceWorkList;
+    }
+
+    public List<UsedMaterials> getUsedMaterialsList() {
+        return usedMaterialsList;
+    }
+
     public void addReportedIssue(ReportedIssue reportedIssue){
         reportedIssueList.add(reportedIssue);
     }
 
     public void addConditionNote(ConditionNote conditionNote){
         conditionNoteList.add(conditionNote);
+    }
+
+    public void addServiceWork(ServiceWork serviceWork){
+        serviceWorkList.add(serviceWork);
+    }
+
+    public void addUsedMaterials(UsedMaterials usedMaterials){
+        usedMaterialsList.add(usedMaterials);
     }
 }

@@ -1,0 +1,8 @@
+package bg.autoservice.service;
+
+
+import org.springframework.stereotype.Service;
+
+@Service
+public class ServiceWorkService {
+}

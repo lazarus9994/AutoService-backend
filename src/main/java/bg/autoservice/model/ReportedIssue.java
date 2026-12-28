@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -19,9 +20,12 @@ public class ReportedIssue {
     @ManyToOne
     private final ServiceOrder serviceOrder;
 
-    private List<String> description;
+    private List<String> description = new ArrayList<>();
 
 
+    public ReportedIssue(){
+        this.serviceOrder = new ServiceOrder();
+    }
     public ReportedIssue(ServiceOrder serviceOrder) {
         this.serviceOrder = serviceOrder;
     }

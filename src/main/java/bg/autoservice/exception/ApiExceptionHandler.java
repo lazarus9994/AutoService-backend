@@ -24,4 +24,9 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> handleVehicleAlreadyExist(VehicleAlreadyExistsException exception){
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
     }
+
+    @ExceptionHandler(OrderNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleOrderNotFound(OrderNotFoundException exception){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
 }
