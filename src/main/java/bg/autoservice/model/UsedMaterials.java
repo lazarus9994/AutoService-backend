@@ -23,7 +23,7 @@ public class UsedMaterials {
 
     private final BigDecimal quantity;
 
-    public UsedMaterials(){
+    protected UsedMaterials(){
         this.serviceOrder = new ServiceOrder();
         this.description = "Default";
         this.price = BigDecimal.ZERO;

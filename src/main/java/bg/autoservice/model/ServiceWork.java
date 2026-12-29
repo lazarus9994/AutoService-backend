@@ -22,7 +22,7 @@ public class ServiceWork {
 
     private final BigDecimal price;
 
-    public ServiceWork(){
+    protected ServiceWork(){
         this.serviceOrder = new ServiceOrder();
         this.description = "Default";
         this.price = BigDecimal.ZERO;

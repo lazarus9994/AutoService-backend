@@ -4,7 +4,6 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record UsedMaterialsToDto(
-        //TODO Add validation annotations
         UUID uuid,
         String description,
         BigDecimal price,

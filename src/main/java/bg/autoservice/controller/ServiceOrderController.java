@@ -6,6 +6,7 @@ import bg.autoservice.dto.ServiceOrderDetailsDto;
 import bg.autoservice.dto.ServiceOrderToDto;
 import bg.autoservice.service.ServiceOrderService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -46,5 +47,12 @@ public class ServiceOrderController {
 
         serviceOrderService.addOrder(dtoToServiceOrder, currentPrincipalName);
         return ResponseEntity.noContent().build();
+    }
+
+    @PatchMapping("/api/serviceOrder/{uuid}/complete")
+    public ResponseEntity<Void> completeOrder(@PathVariable("uuid") String orderId){
+        serviceOrderService.completeOrder(orderId);
+
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 }

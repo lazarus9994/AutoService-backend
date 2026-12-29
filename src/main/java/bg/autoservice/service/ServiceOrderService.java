@@ -5,6 +5,7 @@ import bg.autoservice.dto.DtoToServiceOrder;
 import bg.autoservice.dto.ServiceOrderDetailsDto;
 import bg.autoservice.dto.ServiceOrderToDto;
 import bg.autoservice.enums.ConditionNoteStage;
+import bg.autoservice.enums.OrderStatus;
 import bg.autoservice.exception.OrderNotFoundException;
 import bg.autoservice.exception.VehicleNotFoundException;
 import bg.autoservice.mapper.ServiceOrderMapper;
@@ -17,6 +18,8 @@ import bg.autoservice.repository.VehicleRepository;
 import org.springframework.transaction.annotation.Transactional;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -64,5 +67,13 @@ public class ServiceOrderService {
     @Transactional(readOnly = true)
     public ServiceOrderDetailsDto getOrderById(String uuid) {
         return serviceOrderMapper.toDetailsDto(serviceOrderRepository.findById(UUID.fromString(uuid)).orElseThrow(() -> new OrderNotFoundException(uuid)));
+    }
+
+    @Transactional
+    public void completeOrder(String orderId) {
+        ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+        serviceOrder.setCompletedAt(LocalDateTime.now());
+        serviceOrder.setOrderStatus(OrderStatus.CLOSED);
+        serviceOrderRepository.save(serviceOrder);
     }
 }

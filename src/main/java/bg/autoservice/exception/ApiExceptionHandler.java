@@ -29,4 +29,14 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> handleOrderNotFound(OrderNotFoundException exception){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
     }
+
+    @ExceptionHandler(ServiceWorkNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleServiceWorkNotFound(ServiceWorkNotFoundException exception){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
+
+    @ExceptionHandler(MaterialNotFoundException.class)
+    public ResponseEntity<Map<String, String>> handleMaterialNotFound(MaterialNotFoundException exception){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
+    }
 }
