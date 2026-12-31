@@ -68,4 +68,16 @@ public class VehicleService {
     public List<VehicleToDto> getAllVehicles() {
         return vehicleRepository.findAll().stream().map(vehicleMapper::toDto).toList();
     }
+
+    public List<VehicleToDto> getAllVehicles(String search){
+        if (search == null || search.isBlank()) {
+            return getAllVehicles();
+        }
+
+        String query = search.strip();
+        return vehicleRepository
+                .findByVinContainingIgnoreCaseOrRegistrationNumberContainingIgnoreCaseOrCustomer_FullNameContainingIgnoreCase(query, query, query)
+                .stream().map(vehicleMapper::toDto)
+                .toList();
+    }
 }

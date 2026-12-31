@@ -39,4 +39,9 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> handleMaterialNotFound(MaterialNotFoundException exception){
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", exception.getMessage()));
     }
+
+    @ExceptionHandler(OrderClosedException.class)
+    public ResponseEntity<Map<String, String>> handleOrderClosed(OrderClosedException exception){
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message", exception.getMessage()));
+    }
 }

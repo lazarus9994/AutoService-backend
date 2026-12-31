@@ -3,7 +3,9 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToUsedMaterials;
 import bg.autoservice.dto.UsedMaterialsToDto;
+import bg.autoservice.enums.OrderStatus;
 import bg.autoservice.exception.MaterialNotFoundException;
+import bg.autoservice.exception.OrderClosedException;
 import bg.autoservice.exception.OrderNotFoundException;
 import bg.autoservice.mapper.UsedMaterialsMapper;
 import bg.autoservice.model.ServiceOrder;
@@ -37,12 +39,23 @@ public class UsedMaterialsService {
     @Transactional
     public void addMaterials(String orderId, @Valid DtoToUsedMaterials dtoToUsedMaterials) {
         ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
+
         UsedMaterials usedMaterials = usedMaterialsMapper.toEntity(dtoToUsedMaterials, serviceOrder);
         usedMaterialsRepository.save(usedMaterials);
     }
 
     @Transactional
     public void removeMaterials(String orderId, String materialId) {
+        ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
+
         UsedMaterials usedMaterials = usedMaterialsRepository.findByUuidAndServiceOrder_Uuid(UUID.fromString(materialId), UUID.fromString(orderId)).orElseThrow(() -> new MaterialNotFoundException(materialId));
         usedMaterialsRepository.delete(usedMaterials);
     }

@@ -3,6 +3,8 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToConditionNote;
 import bg.autoservice.enums.ConditionNoteStage;
+import bg.autoservice.enums.OrderStatus;
+import bg.autoservice.exception.OrderClosedException;
 import bg.autoservice.exception.OrderNotFoundException;
 import bg.autoservice.model.ConditionNote;
 import bg.autoservice.model.ServiceOrder;
@@ -27,6 +29,10 @@ public class ConditionNoteService {
     @Transactional
     public void addConditionNote(String orderId, DtoToConditionNote dtoToConditionNote) {
         ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
         ConditionNote conditionNote = new ConditionNote(serviceOrder, ConditionNoteStage.AT_REPAIR);
 
         for (String description : dtoToConditionNote.description()){

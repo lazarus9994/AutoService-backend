@@ -52,6 +52,15 @@ public class CustomerService {
         return customerRepository.findAll().stream().map(customerMapper::toDto).toList();
     }
 
+    public List<CustomerToDto> getAllCustomers(String search) {
+        if (search == null || search.isBlank()) {
+            return getAllCustomers();
+        }
+
+        String query = search.strip();
+        return customerRepository.findByFullNameContainingIgnoreCase(query).stream().map(customerMapper::toDto).toList();
+    }
+
     @Transactional(readOnly = true)
     public CustomerToDto findByFullName(String fullName) {
 

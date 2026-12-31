@@ -12,4 +12,6 @@ import java.util.UUID;
 public interface CustomerRepository extends JpaRepository<Customer, UUID> {
 
     Optional<Customer> findByFullName(String customerFullName);
+
+    List<Customer> findByFullNameContainingIgnoreCase(String search);
 }

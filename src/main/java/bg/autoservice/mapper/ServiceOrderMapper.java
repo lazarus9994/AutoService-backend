@@ -37,8 +37,9 @@ public interface ServiceOrderMapper {
 
     @Mapping(source = "vehicle", target = "vehicle")
     @Mapping(source = "dtoToServiceOrder.odometer", target = "odometer")
+    @Mapping(source = "principalName", target = "createdByUser")
     @Mapping(source = "dtoToServiceOrder.reportedIssue", target = "reportedIssueList", ignore = true)
     @Mapping(source = "dtoToServiceOrder.conditionNotes", target = "conditionNoteList", ignore = true)
-    ServiceOrder toEntity(DtoToServiceOrder dtoToServiceOrder, Vehicle vehicle);
+    ServiceOrder toEntity(DtoToServiceOrder dtoToServiceOrder, Vehicle vehicle, String principalName);
 
 }

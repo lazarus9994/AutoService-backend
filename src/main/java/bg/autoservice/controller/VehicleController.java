@@ -6,10 +6,7 @@ import bg.autoservice.service.VehicleService;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -23,8 +20,8 @@ public class VehicleController {
     }
 
     @GetMapping("/api/vehicles")
-    public ResponseEntity<List<VehicleToDto>> getAllVehicles(){
-        return ResponseEntity.ok(vehicleService.getAllVehicles());
+    public ResponseEntity<List<VehicleToDto>> getAllVehicles(@RequestParam(name = "search", required = false) String search){
+        return ResponseEntity.ok(vehicleService.getAllVehicles(search));
     }
 
     @GetMapping("/api/vehicles/{vin}")

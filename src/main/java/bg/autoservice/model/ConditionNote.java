@@ -16,7 +16,7 @@ public class ConditionNote {
     private UUID uuid;
 
     @ManyToOne
-    private final ServiceOrder serviceOrder;
+    private ServiceOrder serviceOrder;
 
     private ConditionNoteStage conditionNoteStage;
 
@@ -24,7 +24,6 @@ public class ConditionNote {
     private final List<String> description = new ArrayList<>();
 
     public ConditionNote(){
-        this.serviceOrder = new ServiceOrder();
     }
 
     public ConditionNote(ServiceOrder serviceOrder, ConditionNoteStage conditionNoteStage) {

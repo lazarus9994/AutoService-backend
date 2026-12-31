@@ -1,6 +1,8 @@
 package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToReportedIssue;
+import bg.autoservice.enums.OrderStatus;
+import bg.autoservice.exception.OrderClosedException;
 import bg.autoservice.exception.OrderNotFoundException;
 import bg.autoservice.mapper.ReportedIssueMapper;
 import bg.autoservice.model.ReportedIssue;
@@ -29,6 +31,11 @@ public class ReportedIssueService {
     @Transactional
     public void addReportedIssue(String orderId, @Valid DtoToReportedIssue dtoToReportedIssue) {
         ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
+
         ReportedIssue reportedIssue = new ReportedIssue(serviceOrder);
         reportedIssue.addDescriptionNote(dtoToReportedIssue.description());
         serviceOrder.addReportedIssue(reportedIssue);

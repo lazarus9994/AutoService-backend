@@ -1,6 +1,7 @@
 package bg.autoservice.service;
 
 
+import bg.autoservice.dto.CompleteOrderRequest;
 import bg.autoservice.dto.DtoToServiceOrder;
 import bg.autoservice.dto.ServiceOrderDetailsDto;
 import bg.autoservice.dto.ServiceOrderToDto;
@@ -43,7 +44,7 @@ public class ServiceOrderService {
     }
 
     public List<ServiceOrderToDto> getOrdersByVin(String vin) {
-        return serviceOrderRepository.findAllByVehicle_Vin(vin).get().stream().map(serviceOrderMapper::toDto).toList();
+        return serviceOrderRepository.findAllByVehicle_Vin(vin).orElseThrow(() -> new OrderNotFoundException(vin)).stream().map(serviceOrderMapper::toDto).toList();
     }
 
     @Transactional
@@ -51,7 +52,7 @@ public class ServiceOrderService {
         String vin = dtoToServiceOrder.vehicleVin();
         Vehicle vehicle = vehicleRepository.findVehicleByVin(vin).orElseThrow(() -> new VehicleNotFoundException(vin));
 
-        ServiceOrder serviceOrder = new ServiceOrder(vehicle, currentPrincipalName, dtoToServiceOrder.odometer());
+        ServiceOrder serviceOrder = serviceOrderMapper.toEntity(dtoToServiceOrder, vehicle, currentPrincipalName);
         ReportedIssue reportedIssue = new ReportedIssue(serviceOrder);
         reportedIssue.addDescriptionNote(dtoToServiceOrder.reportedIssue());
         ConditionNote conditionNote = new ConditionNote(serviceOrder, ConditionNoteStage.AT_RECEIPT);
@@ -70,10 +71,18 @@ public class ServiceOrderService {
     }
 
     @Transactional
-    public void completeOrder(String orderId) {
+    public void completeOrder(String orderId, CompleteOrderRequest request) {
         ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED) {
+            return;
+        }
+
+        ConditionNote conditionNote = new ConditionNote(serviceOrder, ConditionNoteStage.AT_HANDOVER);
+        conditionNote.addDescriptionNote(request.handoverNote());
+        serviceOrder.addConditionNote(conditionNote);
         serviceOrder.setCompletedAt(LocalDateTime.now());
         serviceOrder.setOrderStatus(OrderStatus.CLOSED);
-        serviceOrderRepository.save(serviceOrder);
+
     }
 }

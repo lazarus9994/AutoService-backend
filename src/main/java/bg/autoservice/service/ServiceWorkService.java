@@ -3,6 +3,8 @@ package bg.autoservice.service;
 
 import bg.autoservice.dto.DtoToServiceWork;
 import bg.autoservice.dto.ServiceWorkToDto;
+import bg.autoservice.enums.OrderStatus;
+import bg.autoservice.exception.OrderClosedException;
 import bg.autoservice.exception.OrderNotFoundException;
 import bg.autoservice.exception.ServiceWorkNotFoundException;
 import bg.autoservice.mapper.ServiceWorkMapper;
@@ -32,6 +34,11 @@ public class ServiceWorkService {
     @Transactional
     public void addServiceWork(String orderId, DtoToServiceWork dtoToServiceWork) {
         ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
+
         serviceWorkRepository.save(serviceWorkMapper.toEntity(dtoToServiceWork, serviceOrder));
     }
 
@@ -41,6 +48,12 @@ public class ServiceWorkService {
 
     @Transactional
     public void deleteServiceWork(String orderId, String workId) {
+        ServiceOrder serviceOrder = serviceOrderRepository.findById(UUID.fromString(orderId)).orElseThrow(() -> new OrderNotFoundException(orderId));
+
+        if (serviceOrder.getOrderStatus() == OrderStatus.CLOSED){
+            throw new OrderClosedException();
+        }
+
         ServiceWork serviceWork = serviceWorkRepository.findByUuidAndServiceOrder_Uuid(UUID.fromString(workId), UUID.fromString(orderId)).orElseThrow(() -> new ServiceWorkNotFoundException(workId));
         serviceWorkRepository.delete(serviceWork);
     }

@@ -24,8 +24,8 @@ public class CustomerController {
     }
 
     @GetMapping("api/customers")
-    public ResponseEntity<List<CustomerToDto>> getAllCustomers(){
-        return ResponseEntity.ok(customerService.getAllCustomers());
+    public ResponseEntity<List<CustomerToDto>> getAllCustomers(@RequestParam(name = "search", required = false) String search){
+        return ResponseEntity.ok(customerService.getAllCustomers(search));
     }
 
     @GetMapping("api/customers/{fullName}")

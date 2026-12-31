@@ -1,6 +1,7 @@
 package bg.autoservice.controller;
 
 
+import bg.autoservice.dto.CompleteOrderRequest;
 import bg.autoservice.dto.DtoToServiceOrder;
 import bg.autoservice.dto.ServiceOrderDetailsDto;
 import bg.autoservice.dto.ServiceOrderToDto;
@@ -50,8 +51,8 @@ public class ServiceOrderController {
     }
 
     @PatchMapping("/api/serviceOrder/{uuid}/complete")
-    public ResponseEntity<Void> completeOrder(@PathVariable("uuid") String orderId){
-        serviceOrderService.completeOrder(orderId);
+    public ResponseEntity<Void> completeOrder(@PathVariable("uuid") String orderId, @Valid @RequestBody CompleteOrderRequest request){
+        serviceOrderService.completeOrder(orderId, request);
 
         return ResponseEntity.status(HttpStatus.CREATED).build();
     }
